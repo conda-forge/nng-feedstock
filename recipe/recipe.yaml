@@ -45,7 +45,7 @@ tests:
           # nng.dll must use the mbedtls DLLs, not static copies of Mbed TLS
           - dumpbin /dependents %LIBRARY_BIN%\nng.dll | findstr /i mbedtls.dll
           - dumpbin /dependents %LIBRARY_BIN%\nng.dll | findstr /i mbedx509.dll
-          - dumpbin /dependents %LIBRARY_BIN%\nng.dll | findstr /i tfpsacrypto.dll
+          - dumpbin /dependents %LIBRARY_BIN%\nng.dll | findstr /i mbedcrypto.dll
           - test_tls.exe
         else:
           - ${CC} ${CFLAGS} -I${PREFIX}/include test_tls.c -o test_tls ${LDFLAGS} -L${PREFIX}/lib -Wl,-rpath,${PREFIX}/lib -lnng
