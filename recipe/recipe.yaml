@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://github.com/nanomsg/nng/archive/v${{ version }}.tar.gz
-  sha256: 93b177727ec5ea38af5c88ab297f732ef71ddc4700d2407c4f9c999b3a7310a0
+  sha256: 757511e3bf7a013a24a5a91069f8f2855f06e386aa52cbcff15813ef0103e80f
   patches:
     - if: linux
       then: test.patch

@@ -19,7 +19,7 @@ cmake -B build -S . \
     -DNNG_TOOLS=ON
 
 cmake --build build
-if [[ ${target_platform} == ${build_platofrm} ]]; then
+if [[ ${target_platform} == ${build_platform} ]]; then
     ctest --test-dir build --output-on-failure
 fi
 cmake --install build
