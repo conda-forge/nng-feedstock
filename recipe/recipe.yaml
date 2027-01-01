@@ -16,7 +16,7 @@ source:
       then: test.patch
 
 build:
-  number: 0
+  number: 1
 
 requirements:
   run_exports:
