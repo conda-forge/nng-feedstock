@@ -219,5 +219,6 @@ Feedstock Maintainers
 =====================
 
 * [@carlodri](https://github.com/carlodri/)
+* [@danielnachun](https://github.com/danielnachun/)
 * [@jan-janssen](https://github.com/jan-janssen/)
 
