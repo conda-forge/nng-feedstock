@@ -14,5 +14,5 @@ if errorlevel 1 exit 1
 :: Build and install
 cmake --build build
 if errorlevel 1 exit 1
-cmake --build install
+cmake --install build
 if errorlevel 1 exit 1
