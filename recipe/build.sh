@@ -1,35 +1,25 @@
-#!/bin/bash
-mkdir build
+#!/usr/bin/env bash
 
-if [[ "$target_platform" == osx-arm64 ]]; then
-	cmake -B build -S . \
-		${CMAKE_ARGS} \
-                -G Ninja \
-                -DBUILD_SHARED_LIBS=ON \
-                -DNNG_ENABLE_TLS=ON \
-		-DCMAKE_INSTALL_PREFIX=$PREFIX \
-		-DCMAKE_INSTALL_LIBDIR=lib \
-		-DCMAKE_BUILD_TYPE=Release \
-		-DCMAKE_VERBOSE_MAKEFILE=ON \
-		-DENABLE_TESTING=OFF \
-		-DNNG_TOOLS=ON
+set -o xtrace -o nounset -o pipefail -o errexit
 
-else
-	cmake -B build -S . \
-		${CMAKE_ARGS} \
-                -G Ninja \
-                -DBUILD_SHARED_LIBS=ON \
-                -DNNG_ENABLE_TLS=ON \
-		-DCMAKE_INSTALL_PREFIX=$PREFIX \
-		-DCMAKE_INSTALL_LIBDIR=lib \
-		-DCMAKE_BUILD_TYPE=Release \
-		-DCMAKE_VERBOSE_MAKEFILE=ON \
-  		-DNNG_TOOLS=ON
+if [[ ${target_platform} != ${build_platform} ]]; then
+    export CMAKE_ARGS="${CMAKE_ARGS} -DENABLE_TESTING=OFF"
 fi
 
-cd build
-ninja
-if [[ -z "$MACOSX_DEPLOYMENT_TARGET" ]] && [[ "$target_platform" != "linux-aarch64" ]] && [[ "$target_platform" != "linux-ppc64le" ]]; then
-    ninja test
+cmake -B build -S . \
+    ${CMAKE_ARGS} \
+    -G Ninja \
+    -DBUILD_SHARED_LIBS=ON \
+    -DNNG_ENABLE_TLS=ON \
+    -DCMAKE_POLICY_DEFAULT_CMP0125=NEW \
+    -DCMAKE_INSTALL_PREFIX=$PREFIX \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_VERBOSE_MAKEFILE=ON \
+    -DNNG_TOOLS=ON
+
+cmake --build build
+if [[ ${target_platform} == ${build_platform} ]]; then
+    ctest --test-dir build --output-on-failure
 fi
-ninja install
+cmake --install build
